@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompts · Encontro 1 · Agentes na Prática</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Doto:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#0057B8; --laranja:#FF6B2B; --rosa:#FF3E8A;
+  --branco:#FFFFFF; --quase:#F4F6F9; --tinta:#16202E; --mute:#6B7686;
+  --font-titulo:'Chakra Petch',system-ui,sans-serif;
+  --font-detalhe:'Doto',monospace;
+  --font-corpo:'Inter',system-ui,sans-serif;
+  --raio:14px; --raio-botao:10px;
+  --sombra:0 6px 20px rgba(0,87,184,.12);
+  --sombra-leve:0 2px 8px rgba(22,32,46,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--quase);color:var(--tinta);font-family:var(--font-corpo);
+  padding:40px 20px 70px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto}
+
+header{margin-bottom:34px}
+.kicker{font-family:var(--font-detalhe);font-size:14px;letter-spacing:.04em;
+  color:var(--laranja);text-transform:uppercase;display:block;margin-bottom:6px}
+h1{font-family:var(--font-titulo);font-weight:700;color:var(--azul);
+  font-size:clamp(30px,5.4vw,52px);line-height:1.05;margin:0 0 14px}
+.sub{color:var(--mute);font-size:16px;margin:0 0 18px;max-width:52ch}
+.tracos{display:flex;gap:6px}
+.tracos span{width:34px;height:6px;border-radius:999px}
+.tracos span:nth-child(1){background:var(--azul)}
+.tracos span:nth-child(2){background:var(--laranja)}
+.tracos span:nth-child(3){background:var(--rosa)}
+
+.abas{display:flex;gap:8px;margin:26px 0 22px;flex-wrap:wrap}
+.aba{font-family:var(--font-titulo);font-weight:600;font-size:15px;color:var(--mute);
+  background:var(--branco);border:1.5px solid #E1E6EE;border-radius:var(--raio-botao);
+  padding:10px 18px;cursor:pointer;transition:.12s;box-shadow:var(--sombra-leve)}
+.aba:hover{color:var(--tinta)}
+.aba.ativa{color:#fff;border-color:transparent}
+.aba[data-cor="azul"].ativa{background:var(--azul)}
+.aba[data-cor="laranja"].ativa{background:var(--laranja)}
+.painel{display:none}
+.painel.ativo{display:block}
+
+.janela{background:var(--branco);border-radius:var(--raio);box-shadow:var(--sombra);
+  overflow:hidden;margin-bottom:30px}
+.janela-topo{display:flex;justify-content:space-between;align-items:center;
+  padding:9px 13px;color:#fff;font-family:var(--font-detalhe);font-size:14px}
+.topo-azul{background:var(--azul)}
+.topo-laranja{background:var(--laranja)}
+.controles{display:flex;gap:11px;font-size:13px;opacity:.9}
+.janela-conteudo{padding:24px}
+
+h2{font-family:var(--font-titulo);font-weight:600;font-size:22px;color:var(--tinta);
+  margin:0 0 4px;line-height:1.2}
+.etiqueta{font-family:var(--font-detalhe);font-size:13px;color:var(--mute);
+  text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:14px}
+
+pre.prompt{font-family:var(--font-corpo);font-size:15.5px;line-height:1.65;
+  white-space:pre-wrap;word-wrap:break-word;margin:0;background:var(--quase);
+  border-left:4px solid var(--azul);border-radius:8px;padding:18px 20px;color:var(--tinta)}
+.janela.laranja pre.prompt{border-left-color:var(--laranja)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--laranja);color:#fff;
+  font-family:var(--font-titulo);font-weight:600;font-size:16px;padding:11px 20px;
+  border:0;border-radius:var(--raio-botao);box-shadow:var(--sombra-leve);
+  cursor:pointer;margin-top:16px}
+.btn:hover{filter:brightness(1.04)}
+.btn.ok{background:var(--azul)}
+
+footer{text-align:center;margin-top:44px;color:var(--mute);font-size:14px}
+.bolinhas{font-family:var(--font-titulo);color:var(--rosa);font-size:26px;letter-spacing:4px;
+  display:block;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="kicker">Agentes na Prática · Encontro 01</span>
+  <h1>Prompts da aula</h1>
+  <p class="sub">Cowork · 08 de setembro. Copia, cola no Claude e ajusta o que estiver entre colchetes.</p>
+  <div class="tracos"><span></span><span></span><span></span></div>
+
+  <nav class="abas">
+    <button class="aba ativa" data-cor="azul"    data-painel="parte1">Parte 1</button>
+    <button class="aba"       data-cor="laranja" data-painel="parte2">Parte 2</button>
+    <button class="aba"       data-cor="laranja" data-painel="parte3">Parte 3</button>
+  </nav>
+</header>
+
+<section class="painel ativo" id="parte1">
+<div class="janela">
+  <div class="janela-topo topo-azul">
+    <span>downloads.exe</span>
+    <div class="controles"><span>_</span><span>□</span><span>X</span></div>
+  </div>
+  <div class="janela-conteudo">
+    <h2>Organizar a pasta de Downloads</h2>
+    <span class="etiqueta">Prática 1 · agora, no computador</span>
+<pre class="prompt" id="p1">Organiza a minha pasta de Downloads.
+
+Antes de mexer em qualquer coisa: olha tudo que está lá dentro e me sugere 3 formas diferentes de organizar essa pasta. Pra cada uma, me mostra como ficariam as pastas e me diz o que eu ganho e o que eu perco escolhendo ela. Espera eu escolher.
+
+Depois que eu escolher:
+- Mexe só nos arquivos soltos. Pasta que já existe lá dentro, não entra.
+- Não renomeia nada e não apaga nada.
+- O que não couber em lugar nenhum vai pra "Sem categoria". Não chuta.
+- Cria um arquivo _organizacao.md dentro da Downloads com a estrutura que eu escolhi e as regras.
+
+No fim, me manda um resumo de até 5 linhas.</pre>
+    <button class="btn" data-alvo="p1">Copiar prompt</button>
+  </div>
+</div>
+
+</section>
+
+<section class="painel" id="parte2">
+<div class="janela laranja">
+  <div class="janela-topo topo-laranja">
+    <span>toda-sexta.exe</span>
+    <div class="controles"><span>_</span><span>□</span><span>X</span></div>
+  </div>
+  <div class="janela-conteudo">
+    <h2>Deixar programado toda sexta</h2>
+    <span class="etiqueta">Prática 1 · tarefa programada semanal</span>
+<pre class="prompt" id="p2">Toda sexta-feira, organiza minha pasta de Downloads. Antes de começar, lê o _organizacao.md que está dentro dela e usa exatamente aquelas pastas e aquelas regras. Se aparecer um arquivo que não cabe em nenhuma, põe em "Sem categoria" e me avisa. Não pergunta nada, só manda no final um resumo de até 5 linhas.</pre>
+    <button class="btn" data-alvo="p2">Copiar prompt</button>
+  </div>
+</div>
+
+</section>
+
+<section class="painel" id="parte3">
+<div class="janela laranja">
+  <div class="janela-topo topo-laranja">
+    <span>noticias.exe</span>
+    <div class="controles"><span>_</span><span>□</span><span>X</span></div>
+  </div>
+  <div class="janela-conteudo">
+    <h2>Notícias do meu mercado no celular</h2>
+    <span class="etiqueta">Prática 2 · tarefa programada diária</span>
+<pre class="prompt" id="p3">Todo dia de manhã, pesquise na web e me mande um resumo curto do meu mercado.
+
+MEU NEGÓCIO: [o que eu vendo], para [para quem eu vendo], em [onde eu vendo: cidade, online, loja física].
+
+Traga três blocos:
+1. MEU SETOR: o que mudou nos últimos 7 dias no meu ramo de atividade. Notícia, tendência, mudança de regra, preço de insumo, ferramenta nova.
+2. MEU PÚBLICO: o que as pessoas que compram de mim estão comentando, procurando ou reclamando esta semana.
+3. OPORTUNIDADE DO MÊS: datas, sazonalidade e ganchos deste mês que eu posso usar pra vender ou pra postar.
+
+ENTREGA EM DOIS FORMATOS:
+1. No resumo da notificação: os três blocos em no máximo 8 linhas, pra eu ler no celular.
+2. Além disso, atualize sempre o MESMO artefato chamado "Radar do meu mercado", acrescentando a data de hoje no topo e mantendo os dias anteriores abaixo. Nele pode ser mais completo: cada notícia com uma frase de contexto e o link da fonte.
+
+REGRAS:
+- Máximo 8 linhas no resumo da notificação, é pra eu ler no celular.
+- Cada item em uma linha, com a fonte entre parênteses.
+- Prioridade pro que é dos últimos 7 dias. Se não achar nada num bloco, escreve "nada novo" e segue pro próximo.
+- Português do Brasil, direto, sem introdução e sem conclusão.</pre>
+    <button class="btn" data-alvo="p3">Copiar prompt</button>
+  </div>
+</div>
+
+</section>
+
+<footer>
+  <span class="bolinhas">...</span>
+  Tecnologia na prática. Resultados na vida.
+</footer>
+
+</div>
+
+<script>
+document.querySelectorAll('.aba').forEach(function(a){
+  a.addEventListener('click', function(){
+    document.querySelectorAll('.aba').forEach(function(x){ x.classList.remove('ativa'); });
+    document.querySelectorAll('.painel').forEach(function(x){ x.classList.remove('ativo'); });
+    a.classList.add('ativa');
+    document.getElementById(a.dataset.painel).classList.add('ativo');
+  });
+});
+document.querySelectorAll('.btn').forEach(function(b){
+  b.addEventListener('click', function(){
+    var txt = document.getElementById(b.dataset.alvo).innerText;
+    var pronto = function(){
+      var antigo = b.textContent;
+      b.textContent = 'Copiado';
+      b.classList.add('ok');
+      setTimeout(function(){ b.textContent = antigo; b.classList.remove('ok'); }, 1800);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).then(pronto).catch(function(){ fallback(txt, pronto); });
+    } else { fallback(txt, pronto); }
+  });
+});
+function fallback(txt, pronto){
+  var ta = document.createElement('textarea');
+  ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); pronto(); } catch(e){}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
